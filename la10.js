@@ -138,6 +138,9 @@ w.innerHTML=`<style>
 #l10 .blk{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4px 10px;overflow:hidden;gap:1px}
 #l10 .blk b{font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #l10 .blk span{font-size:11px;font-weight:400;color:inherit;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#l10 .blk>*{flex-shrink:0}
+#l10 .br{overflow-y:auto!important;scrollbar-width:none}
+#l10 .pg{white-space:nowrap}
 #l10 .bf{background:#b6f22e;color:#0b0b0c}
 #l10 .bf.past{opacity:.2}
 #l10 .br{background:#fafafa;color:#0b0b0c;box-shadow:inset 4px 0 0 var(--sc),inset 0 0 0 1px #ececef;justify-content:flex-start;padding:8px 10px 8px 14px}
