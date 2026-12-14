@@ -88,10 +88,10 @@ w.innerHTML=`<style>
 #l10 td.h{width:56px;text-align:left;color:#9a9aa0;font-weight:600;font-size:12px;font-variant-numeric:tabular-nums}
 #l10 .c{width:100%;height:34px;border-radius:8px;font-size:12px;font-weight:700;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
 #l10 .c small{font-size:10px;font-weight:500;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
-#l10 .f{background:#b6f22e}#l10 .p{background:#e7fbb3}
+#l10 .f{background:#b6f22e}#l10 .p{background:#fff;box-shadow:0 0 0 1.5px #b6f22e inset;font-weight:700;letter-spacing:.02em}
 #l10 .x{color:#d4d4d8;cursor:default}
 #l10 .f:hover,#l10 .p:hover{filter:brightness(.95)}
-#l10 .on{box-shadow:0 0 0 2px #0b0b0c inset}
+#l10 .on,#l10 .p.on{box-shadow:0 0 0 2px #0b0b0c inset}
 #l10 .ms{padding:40px;text-align:center;color:#9a9aa0}
 #l10 .lbl{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0;margin:18px 0 8px}
 #l10 .lbl:first-child{margin-top:0}
@@ -116,7 +116,7 @@ w.innerHTML=`<style>
 #l10 .link{color:#0b0b0c;font-weight:600;text-decoration:underline;font-size:13px}
 </style>
 <div class="top"><div class="logo">LA<i>10</i></div><div class="tabs" id="l10t"></div><button class="xx" data-k="x" aria-label="Cerrar">×</button></div>
-<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint">Toca un día para ver cancha por cancha</span></div><div id="l10g"></div></div>
+<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#b6f22e;vertical-align:-1px"></b> todas libres · <b style="display:inline-block;width:10px;height:10px;border-radius:3px;box-shadow:0 0 0 1.5px #b6f22e inset;vertical-align:-1px"></b> solo esas canchas · vacío = lleno</span></div><div id="l10g"></div></div>
 <div class="side" id="l10s"></div></div>`;
 document.body.appendChild(w);
 const $=s=>w.querySelector(s);
@@ -142,10 +142,10 @@ function grid(){
    if(!m||t<now){h+='<td><div class="c x"></div></td>';return}
    const names=s.c.map(c=>c.n).filter(n=>m[n]);const fr=names.filter(n=>m[n]==='f');
    const on=st.sel&&st.sel.i===i&&st.sel.k===k?' on':'';
-   if(!fr.length){h+=`<td><div class="c x${on}">·</div></td>`;return}
+   if(!fr.length){h+=`<td><div class="c x${on}"></div></td>`;return}
    const all=fr.length===names.length;
-   const txt=names.length===1?'Libre':all?'Todas':fr.length+' de '+names.length;
-   h+=`<td><button class="c ${all?'f':'p'}${on}" data-i="${i}" data-h="${k}" title="${esc(fr.join(', '))}">${txt}${!all&&names.length>1?`<small>${esc(fr.join(' · '))}</small>`:''}</button></td>`});
+   const txt=all?'Libre':fr.join('  ');
+   h+=`<td><button class="c ${all?'f':'p'}${on}" data-i="${i}" data-h="${k}" title="Libres: ${esc(fr.join(', '))}">${esc(txt)}</button></td>`});
   h+='</tr>'}
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para esta sede.</p>';
 }
