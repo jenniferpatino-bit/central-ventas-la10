@@ -113,21 +113,21 @@ w.innerHTML=`<style>
 #l10 .strip{display:flex;gap:3px;height:28px}
 #l10 .strip.past{opacity:.25}
 #l10 .k{flex:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:11px;white-space:nowrap;overflow:hidden;padding:0 2px;position:relative}
-#l10 .kf{background:#b6f22e;color:#0b0b0c;font-weight:800}
-#l10 .kr{background:#f1f1f3;color:#8a8a92;font-weight:400}
+#l10 .kf{background:#dff6a0;color:#0b0b0c;font-weight:800}
+#l10 .kr{background:transparent;color:#b4b4ba;font-weight:400;box-shadow:inset 0 0 0 1px #efeff1}
 #l10 .kr.debe::after,#l10 .kr.nada::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#e5484d}
-#l10 .kr.nada{box-shadow:0 0 0 1.5px #e5484d inset}
+#l10 .kr.nada{box-shadow:inset 0 0 0 1.2px #f0a0a2;color:#d13438}
 #l10 .kb{background:repeating-linear-gradient(135deg,#f1f1f3 0 3px,#fff 3px 6px);color:#b4b4ba}
 #l10 .k.on{box-shadow:0 0 0 2px #0b0b0c inset}
-#l10 .kf:hover{filter:brightness(.94)}#l10 .kr:hover{background:#e7e7ea}
+#l10 .kf:hover{filter:brightness(.94)}#l10 .kr:hover{background:#f6f6f7}
 #l10 .stats{display:flex;gap:18px;margin:-4px 0 12px;color:#9a9aa0;font-size:13px}
 #l10 .stats b{color:#0b0b0c;font-size:16px}
-#l10 .dy td{height:84px;padding:3px;vertical-align:top}
+#l10 .dy td{height:66px;padding:3px;vertical-align:top}
 #l10 .lc{text-align:left;padding:10px 6px!important;font-size:12px;color:#8a8a92}
-#l10 .lc b{display:block;font-size:20px;font-weight:800;color:#0b0b0c;letter-spacing:-.02em}#l10 .lc b.no{font-size:14px;color:#b4b4ba}
+#l10 .lc b{display:block;font-size:17px;font-weight:800;color:#0b0b0c;letter-spacing:-.02em}#l10 .lc b.no{font-size:14px;color:#b4b4ba}
 #l10 .lc span{display:block}#l10 .lc.past{opacity:.35}
 #l10 .ri{font-size:10px!important;font-weight:700;letter-spacing:.05em;opacity:.5!important}
-#l10 .nm{text-transform:capitalize;white-space:normal!important;line-height:1.2;font-size:13px!important}
+#l10 .nm{text-transform:capitalize;white-space:normal!important;line-height:1.2;font-size:12.5px!important;font-weight:700!important}
 #l10 .slot{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
 #l10 .sl{display:grid;grid-template-columns:30px auto 1fr;align-items:center;gap:8px;text-align:left;padding:7px 8px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #ececef}
 #l10 .sl span{color:#8a8a92;font-size:12px;text-align:right}
@@ -135,21 +135,22 @@ w.innerHTML=`<style>
 #l10 .sl .lg{margin:0}
 #l10 .guide p{margin:0 0 10px;color:#55555c;font-size:13px;line-height:1.5}
 #l10 .guide .lg{margin:0 2px 0 0;vertical-align:-3px}
-#l10 .blk{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4px 10px;overflow:hidden;gap:1px}
+#l10 .blk{width:100%;height:60px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4px 10px;overflow:hidden;gap:1px}
 #l10 .blk b{font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #l10 .blk span{font-size:11px;font-weight:400;color:inherit;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #l10 .blk>*{flex-shrink:0}
 #l10 .br{overflow-y:auto!important;scrollbar-width:none}
 #l10 .pg{white-space:nowrap}
-#l10 .bf{background:#b6f22e;color:#0b0b0c}
+#l10 .bf{background:#eefbc9;color:#0b0b0c;box-shadow:inset 3px 0 0 #9fdc12}
+#l10 .bf b{font-size:13px}
 #l10 .bf.past{opacity:.2}
-#l10 .br{background:#fafafa;color:#0b0b0c;box-shadow:inset 4px 0 0 var(--sc),inset 0 0 0 1px #ececef;justify-content:flex-start;padding:8px 10px 8px 14px}
+#l10 .br{background:#fff;color:#0b0b0c;box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px #efeff1;justify-content:center;padding:6px 10px 6px 13px}
 #l10 .br b{font-weight:700;text-transform:capitalize}
 #l10 .br.past{opacity:.45}
-#l10 .br.on{box-shadow:inset 4px 0 0 var(--sc),inset 0 0 0 2px #0b0b0c}
-#l10 .pg{font-style:normal;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
-#l10 .pg.ok{background:#0b0b0c;color:#fff}
-#l10 .pg.debe{background:#e5484d;color:#fff}
+#l10 .br.on{box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 2px #0b0b0c}
+#l10 .pg{font-style:normal;font-size:10px;font-weight:600;border-radius:999px;padding:0 7px;margin-top:3px;line-height:16px}
+#l10 .pg.ok{background:#f1f1f3;color:#55555c}
+#l10 .pg.debe{background:#fdecec;color:#d13438}
 #l10 .pg.nada{box-shadow:inset 0 0 0 1.5px #e5484d;color:#e5484d}
 #l10 .bb{background:repeating-linear-gradient(135deg,#f1f1f3 0 4px,#fff 4px 8px);color:#9a9aa0;align-items:center;justify-content:center}
 #l10 .rcard{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:inset 5px 0 0 var(--sc),0 0 0 1px #ececef}
@@ -222,21 +223,21 @@ function dayGrid(W,s,now){
  let h=`<div class="dayhd"><button class="pill" data-k="w">‹ Semana</button><b>${DL[d.getDay()]} ${d.getDate()} ${MS[d.getMonth()]}</b><button class="ar" data-k="dp" aria-label="Día anterior"${i===0?' disabled':''}>‹</button><button class="ar" data-k="dn" aria-label="Día siguiente"${i===6?' disabled':''}>›</button></div>`;
  const free=H.reduce((a,k)=>a+s.c.filter(c=>isF(m0[k][c.n])).length,0),res=new Set();H.forEach(k=>s.c.forEach(c=>{const v=m0[k][c.n];v&&v.t==='r'&&res.add(v.rid)}));
  h+=`<div class="stats"><span><b>${free}</b> horas libres</span><span><b>${res.size}</b> reservas</span></div>`;
- h+='<table class="dy"><thead><tr><th style="width:56px"></th>'+s.c.map(c=>`<th>${esc(c.s)}<em>${esc(c.n)}</em></th>`).join('')+'<th style="width:78px">LIBRES</th></tr></thead><tbody>';const RH=84;
+ h+='<table class="dy"><thead><tr><th style="width:56px"></th>'+s.c.map(c=>`<th>${esc(c.s)}<em>${esc(c.n)}</em></th>`).join('')+'<th style="width:78px">LIBRES</th></tr></thead><tbody>';const RH=66;
  const skip={};
  H.forEach((k,ri)=>{const m=m0[k];const t=new Date(d);t.setHours(k,0,0,0);const past=t<now;h+=`<tr><td class="h">${hl(k)}</td>`;
   s.c.forEach(c=>{if(skip[c.n]>0){skip[c.n]--;return}
    const v=m[c.n];const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
    if(!v){h+='<td></td>';return}
-   if(v.t==='f'){const r=price(s,c,d,k,1);h+=past?'<td><div class="blk bf past" style="height:'+(RH-6)+'px"></div></td>':`<td><button class="blk bf${on}" style="height:${RH-6}px" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><b>LIBRE</b><span>${esc(c.n)} · ${esc(c.s)}</span><span>S/ ${r?money(r.tot):'—'} la hora${r?' · '+r.lab.join(', '):''}</span></button></td>`;return}
+   if(v.t==='f'){const r=price(s,c,d,k,1);h+=past?'<td><div class="blk bf past" style="height:'+(RH-6)+'px"></div></td>':`<td><button class="blk bf${on}" style="height:${RH-6}px" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><b>Libre</b><span>S/ ${r?money(r.tot):'—'}${r?' · '+r.lab.join(', ').toLowerCase():''}</span></button></td>`;return}
    let n=1;if(v.t==='r'){while(ri+n<H.length){const nx=m0[H[ri+n]][c.n];if(nx&&nx.t==='r'&&nx.rid===v.rid)n++;else break}}
    skip[c.n]=n-1;
    if(v.t==='b'){h+=`<td rowspan="${n}"><div class="blk bb" style="height:${n*RH-6}px"><b>Bloqueado</b><span>${esc(v.desc)}</span></div></td>`;return}
    const pp=pay(v);
    h+=`<td rowspan="${n}"><button class="blk br ${pp}${past?' past':''}${on}" style="height:${n*RH-6}px;--sc:${esc(v.col)}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}">
-     <span class="ri">RESERVADO · ${esc(v.ini&&v.fin?v.ini+' a '+v.fin:hl(k))}</span><b class="nm">${esc(v.name.toLowerCase())}</b>
-     <span>${v.tk?'Ticket '+esc(v.tk):'Sin ticket'}${v.pm?' · '+esc(v.pm):''}</span>
-     ${pp==='ok'?`<i class="pg ok">Pagado S/ ${money(v.paid)}</i>`:pp==='debe'?`<i class="pg debe">Debe S/ ${money(v.sal)} de S/ ${money(v.tot)}</i>`:`<i class="pg nada">Sin pago · S/ ${money(v.tot)}</i>`}</button></td>`});
+     <b class="nm">${esc(v.name.toLowerCase())}</b>
+     <span>${esc(v.ini&&v.fin?v.ini+' – '+v.fin:hl(k))}${v.tk?' · '+esc(v.tk):''}${v.pm?' · '+esc(v.pm):''}</span>
+     ${pp==='ok'?`<i class="pg ok">✓ Pagado S/ ${money(v.paid)}</i>`:pp==='debe'?`<i class="pg debe">Debe S/ ${money(v.sal)} de S/ ${money(v.tot)}</i>`:`<i class="pg nada">Sin pago · S/ ${money(v.tot)}</i>`}</button></td>`});
   {const tot=s.c.filter(c=>m[c.n]).length,nf=s.c.filter(c=>isF(m[c.n])).length;h+=`<td class="lc${past?' past':''}">${nf===0?'<b class="no">Lleno</b>':`<b>${nf}</b> de ${tot}`}<span>${tot-nf} ocupada${tot-nf===1?'':'s'}</span></td>`}
   h+='</tr>'});
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para este día.</p>';
