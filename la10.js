@@ -73,7 +73,8 @@ w.innerHTML=`<style>
 #l10 .nav b{min-width:120px;text-align:center;font-weight:700}
 #l10 .ar{width:32px;height:32px;border-radius:50%;background:#f3f3f5;font-size:16px}
 #l10 .pill{padding:5px 12px;border-radius:999px;background:#f3f3f5;font-weight:600;font-size:13px}
-#l10 .hint{margin-left:auto;color:#9a9aa0;font-size:12px}
+#l10 .hint{margin-left:auto;color:#9a9aa0;font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#l10 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:8px;box-shadow:0 0 0 1px #ececef inset}
 #l10 table{border-collapse:collapse;width:100%;table-layout:fixed}
 #l10 th{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0;padding:4px 2px 8px;text-align:center}
 #l10 th em{display:block;font-style:normal;font-size:19px;letter-spacing:-.02em;color:#0b0b0c}
@@ -116,7 +117,7 @@ w.innerHTML=`<style>
 #l10 .link{color:#0b0b0c;font-weight:600;text-decoration:underline;font-size:13px}
 </style>
 <div class="top"><div class="logo">LA<i>10</i></div><div class="tabs" id="l10t"></div><button class="xx" data-k="x" aria-label="Cerrar">×</button></div>
-<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#b6f22e;vertical-align:-1px"></b> todas libres · <b style="display:inline-block;width:10px;height:10px;border-radius:3px;box-shadow:0 0 0 1.5px #b6f22e inset;vertical-align:-1px"></b> solo esas canchas · vacío = lleno</span></div><div id="l10g"></div></div>
+<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><i class="sw f"></i>Libre <i class="sw p"></i>Solo esas canchas <i class="sw"></i>Lleno</span></div><div id="l10g"></div></div>
 <div class="side" id="l10s"></div></div>`;
 document.body.appendChild(w);
 const $=s=>w.querySelector(s);
