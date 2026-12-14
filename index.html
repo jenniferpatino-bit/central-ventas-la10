@@ -1,277 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central de ventas La 10</title>
-<meta name="claude:search" content="Herramienta de atención y ventas para alquiler de canchas de fútbol por hora. Se elige sede, cancha, día y hora, y calcula el precio exacto y arma mensajes de WhatsApp y el ticket de reserva listos para copiar. Pantalla blanca con franjas moradas, letra futurista y botones grandes. También llamado cotizador o panel de reservas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La 10 · Ventas</title>
+<meta name="claude:search" content="Página para instalar un botón de favoritos que abre, dentro del sistema de reservas, una vista semanal de horas libres por sede con precio, mensajes de WhatsApp y ticket. Diseño minimalista en blanco y negro con acento verde lima.">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#17121f;--mut:#5c566b;--line:#e4dff0;--pu:#6a1fd1;--pud:#4b1499;--pul:#f3edfd;--bl:#1d5bff;--li:#c8ff3d;--red:#b42318}
-:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Orbitron,Lexend,sans-serif}
-header{background:var(--pu);color:#fff;padding:18px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
-h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800}
-header p{margin:0;font-size:14px;opacity:.9}
-.promo{background:var(--li);color:#1b2400;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
-@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
-section{margin-bottom:22px}
-h2{font-size:15px;color:var(--pu);margin:0 0 10px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.chip small{color:var(--mut);margin-left:4px}
-.chip[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff}
-.chip[aria-pressed=true] small{color:#e3d6fb}
-.chip:hover{border-color:var(--pu)}
-:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-label{display:block;font-size:14px;color:var(--mut)}
-input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;margin-top:3px}
-input:focus,select:focus,textarea:focus{border-color:var(--pu)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.row>*{flex:1 1 140px}
-.btn{min-height:44px;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--pul);color:var(--pud)}
-.btn.main{background:var(--li);color:#1b2400;font-size:17px;min-height:52px;width:100%}
-.btn.flat{flex:none}
-.card{background:var(--pu);color:#fff;border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center}
-.card .big{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
-.card p{margin:6px 0 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:13px}
-.tag.p{background:var(--li);color:#1b2400;font-weight:600}
-.card.off{background:#fbe9e7;color:var(--red)}
-.card svg{width:100%;height:auto}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px;margin:14px 0 0;font-size:15px}
-.info b{display:block;font-size:13px;color:var(--mut);font-weight:500}
-.msgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-textarea{min-height:230px;resize:vertical;line-height:1.5}
-.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
-.ok{color:#0f7a43;font-weight:600}
-.alts{display:flex;flex-wrap:wrap;gap:8px}
-.alts .chip{font-size:14px}
-.guide{border-top:1.5px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;font-size:15px}
-.guide ul{margin:6px 0 0;padding-left:18px}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<header>
-  <div>
-    <h1>Central de ventas La 10</h1>
-    <p id="hoy">Precios, mensajes y tickets en un solo lugar</p>
-  </div>
-  <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="promo" id="promo">Promo Gilda: S/ 100 desde 6 pm</span><a href="horas-libres.html" style="color:#fff;font-weight:600;font-size:14px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 14px;text-decoration:none">⚽ Horas libres</a></span>
-</header>
-
-<div class="wrap">
-  <div>
-    <section>
-      <h2>Sede</h2>
-      <div class="chips" id="sedes"></div>
-    </section>
-    <section>
-      <h2>Cancha</h2>
-      <div class="chips" id="canchas"></div>
-    </section>
-    <section>
-      <h2>Día y hora</h2>
-      <div class="grid">
-        <label>Fecha<input type="date" id="f"></label>
-        <label>Hora de inicio<select id="h"></select></label>
-        <label>Duración<select id="du">
-          <option value="1">1 hora</option><option value="1.5">1 hora y media</option><option value="2">2 horas</option><option value="3">3 horas</option>
-        </select></label>
-      </div>
-    </section>
-    <section>
-      <h2>Cliente</h2>
-      <div class="grid">
-        <label>Nombre<input id="nom" autocomplete="off" placeholder="Carlos"></label>
-        <label>Celular<input id="cel" inputmode="tel" autocomplete="off" placeholder="987 654 321"></label>
-        <label>Adelanto (S/)<input id="ad" inputmode="decimal" autocomplete="off" placeholder="50"></label>
-        <label>Pago<select id="pg"><option>Yape</option><option>Plin</option><option>Transferencia</option><option>Efectivo</option></select></label>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <label>N° de ticket<input id="tk" inputmode="numeric" autocomplete="off"></label>
-        <button class="btn flat" id="tkmas" type="button">Siguiente +1</button>
-        <button class="btn flat" id="nuevo" type="button">Nuevo cliente</button>
-      </div>
-    </section>
-  </div>
-
-  <div>
-    <section>
-      <div class="card" id="card"></div>
-      <div class="info" id="info"></div>
-    </section>
-    <section>
-      <h2>Mensajes para WhatsApp</h2>
-      <div class="msgs" id="msgs"></div>
-      <textarea id="txt" aria-label="Mensaje listo para copiar"></textarea>
-      <button class="btn main" id="copiar" type="button">Copiar mensaje</button>
-      <p class="hint" id="hint">Toca un mensaje: se copia solo. Pégalo en WhatsApp con Cmd + V.</p>
-    </section>
-    <section>
-      <h2>Si no hay cancha, ofrece</h2>
-      <div class="alts" id="alts"></div>
-      <p class="hint">Marca las que estén libres en el calendario y se agregan al mensaje "No hay".</p>
-    </section>
-  </div>
-</div>
-
-<div class="wrap" style="padding-top:0">
-  <div class="guide" style="grid-column:1/-1">
-    <div><h2>Las 4 preguntas</h2><ul><li>¿En qué zona están?</li><li>¿Cuántos van a jugar?</li><li>¿Qué día y a qué hora?</li><li>¿Separamos con el adelanto?</li></ul></div>
-    <div><h2>Tamaño según jugadores</h2><ul><li>12 → 6x6: Angamos D4, Lurigancho</li><li>14 → 7x7: casi todas</li><li>16 → 8x8: Labarthe</li><li>18 → 9x9: Angamos B3</li></ul></div>
-    <div><h2>Para que vuelvan</h2><ul><li>Llamar por su nombre</li><li>Nunca un "no" sin otra opción</li><li>Responder en menos de 5 min</li><li>Mensaje de gracias al día siguiente</li></ul></div>
-    <div><h2>Al cerrar el día</h2><ul><li>Revisar chats Cotizando y Sin respuesta</li><li>Mandar recordatorios de mañana</li><li>Ofrecer horario fijo a los frecuentes</li></ul></div>
-  </div>
-  <p class="note" style="grid-column:1/-1">Precios leídos del sistema La 10 el 14 de diciembre de 2026. Por confirmar: la promoción de Gilda (el sistema la aplica solo lunes y domingo) y el teléfono de Surco. Las cuentas para pagar se envían con tus respuestas rápidas de cada sede.</p>
-</div>
-
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0b0b0c;font:16px/1.55 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:620px;margin:0 auto;padding:72px 20px 56px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.03em}
+.logo i{font-style:normal;background:#b6f22e;border-radius:6px;padding:0 6px;margin-left:2px}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.04;letter-spacing:-.035em;margin:40px 0 14px}
+p{color:#55555c;margin:0}
+.bm{display:inline-flex;align-items:center;gap:10px;margin:36px 0 10px;background:#0b0b0c;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px;cursor:grab}
+.bm b{background:#b6f22e;color:#0b0b0c;border-radius:6px;padding:0 6px}
+.tip{font-size:13px;color:#9a9aa0}
+ol{list-style:none;padding:0;margin:44px 0 0;border-top:1px solid #ececef}
+li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid #ececef}
+li span{width:28px;height:28px;border-radius:50%;background:#b6f22e;font-weight:800;font-size:14px;display:grid;place-items:center}
+kbd{background:#f3f3f5;border-radius:6px;padding:1px 7px;font:inherit;font-size:14px}
+.n{margin-top:28px;font-size:13px;color:#9a9aa0}
+</style></head><body><main>
+<div class="logo">LA<i>10</i></div>
+<h1>Todo para vender, en una pantalla.</h1>
+<p>Horas libres de la semana, precio exacto, mensajes de WhatsApp y ticket. Se abre dentro del sistema La 10.</p>
+<a class="bm" id="bm" href="#">LA<b>10</b> Ventas</a>
+<div class="tip">Arrastra este botón a tu barra de favoritos.</div>
+<ol>
+<li><span>1</span><div>Muestra la barra de favoritos con <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>.</div></li>
+<li><span>2</span><div><b>Arrastra</b> el botón negro de arriba hasta esa barra. Solo se hace una vez.</div></li>
+<li><span>3</span><div>Entra al sistema La 10 y toca <b>LA10 Ventas</b>. Toca una hora libre, elige la cancha y copia el mensaje.</div></li>
+</ol>
+<p class="n">Solo lee el calendario con tu sesión abierta: no reserva, no cambia nada y no guarda contraseñas. Las mejoras llegan solas, sin reinstalar.</p>
+</main>
 <script>
 {
-const A=(d,n,p)=>[[6,18,d,'Día'],[18,20,n,'Noche'],[20,23,p,'Hora punta']];
-const B=(d,n,e)=>[[6,18,d,'Día'],[18,e,n,'Noche']];
-const C=(p,k,s,b)=>Array.from({length:k},(_,i)=>({n:p+' '+(i+1),s,b}));
-const S=[
- {id:'ANG',n:'Angamos',d:'Surquillo',a:'Calle Pablo Neruda 110, Surquillo',t:'922428167',z:'Surquillo, Miraflores, San Isidro',i:'El ingreso es por la calle Pablo Neruda 110.',x:'Contamos con cochera (S/ 15 a S/ 20)',
-  c:[{n:'A1',s:'7x7',b:A(160,180,200)},{n:'C2',s:'7x7',b:A(160,180,200)},{n:'D4',s:'6x6',b:A(150,170,190)},{n:'B3',s:'9x9',b:A(250,300,320)}]},
- {id:'MAR',n:'Marsano',d:'Surquillo',a:'Av. Tomás Marsano 1411, Surquillo',t:'981091010',z:'Surquillo, Miraflores, San Isidro',x:'No contamos con estacionamiento',c:[{n:'MARSN',s:'7x7',b:B(120,140,23)}]},
- {id:'SUR',n:'Surco',d:'Santiago de Surco',a:'Jr. Doña Delmira 228, Santiago de Surco',t:'922428167 (por confirmar)',z:'Surco',c:C('SURCO',2,'7x7',B(120,140,23))},
- {id:'SMG',n:'San Miguel',d:'San Miguel',a:'Av. De La Marina 3599, Urb. Maranga, San Miguel',t:'981527716',z:'San Miguel, Pueblo Libre, Magdalena',c:C('SMG',4,'7x7',B(130,150,23))},
- {id:'LBT',n:'Labarthe',d:'La Victoria',a:'Av. México 2048, portón del estadio del Colegio Labarthe, La Victoria',t:'922418241',z:'La Victoria, Lince, Cercado',c:C('LBT',4,'8x8',B(90,120,25))},
- {id:'GIL',n:'Gilda',d:'San Juan de Miraflores',a:'Av. Vargas Machuca 211, Urb. Pamplona de San Juan, SJM',t:'922449785',z:'SJM, VMT, Chorrillos',x:'Contamos con cochera (S/ 20)',
-  p:{days:[0,1],from:18,price:100,start:'2026-01-03',end:'2026-12-31'},c:C('GILD',4,'7x7',B(100,120,25))},
- {id:'PAC',n:'Pachacútec',d:'San Juan de Miraflores',a:'Av. De Los Héroes 921, Colegio Inca Pachacútec, SJM',t:'960958552',z:'SJM, VMT, Chorrillos',x:'Contamos con cochera (S/ 20)',
-  c:[{n:'PACH 1',s:'7x7',b:B(70,100,25)},...C('PACH',4,'7x7',B(70,100,24)).slice(1)]},
- {id:'SJL',n:'Lurigancho',d:'San Juan de Lurigancho',a:'Calle Los Naranjos 160, Canto Grande, SJL',t:'981337421',z:'San Juan de Lurigancho',c:C('SJL',2,'6x6',B(50,80,24))},
- {id:'PIU',n:'Piura',d:'Piura',a:'Av. Don Bosco 2132, Piura',t:'970823199',z:'Piura',c:C('PIU',4,'7x7',B(40,90,24))}
-];
-const M=[['saludo','Saludo'],['precio','Precio'],['separar','Separar'],['nohay','No hay'],['confirmar','Confirmar'],['ticket','Ticket'],['ubicacion','Ubicación'],['recordatorio','Recordatorio'],['fijo','Horario fijo'],['gracias','Gracias'],['llamada','Llamada perdida']];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const now=new Date();
-const today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
-const KEY='la10-central-v1';
-let st={s:'ANG',c:'A1',f:today,h:20,du:1,nom:'',cel:'',ad:'',pg:'Yape',alt:[],m:'precio',tk:{}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(st,o,{f:today,nom:'',cel:'',ad:'',alt:[]});}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:st.s,c:st.c,h:st.h,du:st.du,pg:st.pg,m:st.m,tk:st.tk}))}catch(e){}};
-const sede=()=>S.find(x=>x.id===st.s)||S[0];
-const court=()=>{const s=sede();return s.c.find(x=>x.n===st.c)||s.c[0]};
-const fh=h=>{const H=Math.floor(h)%24,m=h%1?'30':'00';return (H%12||12)+':'+m+(H<12?' am':' pm')};
-const dparts=f=>f.split('-').map(Number);
-const ddate=f=>{const[y,m,d]=dparts(f);return new Date(y,m-1,d)};
-const money=n=>Number.isInteger(n)?String(n):n.toFixed(2);
-function price(s,co,f,h,du){
-  let tot=0,lab=[],promo=false;const w=ddate(f).getDay();
-  for(let t=h;t<h+du-1e-9;t+=.5){
-    const b=co.b.find(b=>t>=b[0]&&t<b[1]);if(!b)return null;
-    let p=b[2],l=b[3];const P=s.p;
-    if(P&&t>=P.from&&P.days.includes(w)&&f>=P.start&&f<=P.end){p=P.price;l='Promoción';promo=true}
-    tot+=p/2;if(!lab.includes(l))lab.push(l);
-  }
-  return{tot,lab,promo};
-}
-const hoursOf=co=>[co.b[0][0],Math.max(...co.b.map(b=>b[1]))];
-
-/* controls */
-const hs=$('h');
-for(let h=6;h<=24.5;h+=.5){const o=document.createElement('option');o.value=h;o.textContent=fh(h);hs.appendChild(o)}
-$('hoy').textContent=now.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-{const g=S.find(x=>x.id==='GIL').p;const ok=today<=g.end;$('promo').style.display=ok?'':'none';$('promo').textContent='Promo Gilda: S/ 100 desde 6 pm (lunes y domingo)';}
-
-function alts(){
-  const s=sede(),co=court(),out=[];
-  for(const x of S)for(const k of x.c){
-    if(x.id===s.id&&k.n===co.n)continue;
-    if(k.s!==co.s&&x.id!==s.id)continue;
-    const r=price(x,k,st.f,st.h,st.du);if(!r)continue;
-    out.push({key:x.id+'|'+k.n,s:x,co:k,tot:r.tot,same:x.id===s.id});
-  }
-  out.sort((a,b)=>(b.same-a.same)||(a.tot-b.tot));
-  return out.slice(0,9);
-}
-function msg(k){
-  const s=sede(),co=court(),r=price(s,co,st.f,st.h,st.du);
-  const N=st.nom.trim(),hi=fh(st.h),hf=fh(st.h+st.du);
-  const fl=ddate(st.f).toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
-  const tot=r?r.tot:0,ad=parseFloat(st.ad)||0,sal=Math.max(tot-ad,0);
-  const hola=N?', '+N:'';
-  const dias=['domingos','lunes','martes','miércoles','jueves','viernes','sábados'][ddate(st.f).getDay()];
-  const tk=s.id+'-'+st.f.slice(0,4)+'-'+String(st.tk[s.id]||1).padStart(4,'0');
-  const A=alts().filter(a=>st.alt.includes(a.key));
-  switch(k){
-  case'saludo':return`¡Hola${hola}! 😊 Gracias por escribir a *Cancha La 10* ⚽\nCon gusto le ayudo. ¿Para qué día, a qué hora y cuántos jugadores serían?`;
-  case'precio':return r?`Le comento 😊\n📍 *${s.n}* (${s.d}) · cancha *${co.n}* (${co.s})\n📅 ${fl} · de ${hi} a ${hf}\n💰 *S/ ${money(tot)}*${r.promo?' (precio de promoción)':''}\n\n¿Se la separo?`:`Lamentablemente a esa hora la sede ${s.n} ya está cerrada 🙏 ¿Le puedo ofrecer otro horario?`;
-  case'separar':return`Para asegurar su horario solo necesita un adelanto de *S/ ${st.ad||'___'}* por ${st.pg}. Apenas me envíe la captura del pago, se lo confirmo ✅`;
-  case'nohay':return`Lamentablemente la cancha ${co.n} ya está reservada a esa hora 🙏 Pero le puedo ofrecer:\n${A.length?A.map(a=>`• ${a.s.n}, cancha ${a.co.n} (${a.co.s}) · S/ ${money(a.tot)}`).join('\n'):'• Otro horario en la misma cancha'}\n\n¿Le funciona alguna?`;
-  case'confirmar':return`¡Listo${hola}! Su cancha quedó reservada ✅\n📍 ${s.n} · cancha ${co.n}\n📅 ${fl} · de ${hi} a ${hf}\nLe envío su ticket. Le pedimos llegar 10 minutos antes 😊`;
-  case'ticket':return`⚽ *CANCHA LA 10 · TICKET DE RESERVA*\n*N°:* ${tk}\n*Cliente:* ${N||'___'}\n*Celular:* ${st.cel||'___'}\n*Sede:* ${s.n} · ${s.a}\n*Cancha:* ${co.n} (${co.s})\n*Fecha:* ${fl}\n*Hora:* ${hi} a ${hf}\n*Total:* S/ ${money(tot)}\n*Adelanto:* S/ ${money(ad)} (${st.pg})\n*Saldo:* S/ ${money(sal)}\n\n¡Gracias por elegir La 10! ⚽`;
-  case'ubicacion':return`📍 Nuestra sede *${s.n}* está en ${s.a}.${s.i?'\n'+s.i:''}${s.x?'\n'+s.x+'.':''}`;
-  case'recordatorio':return`Buenos días${hola} 😊 Le recordamos su reserva de hoy en *${s.n}*, cancha ${co.n}, de ${hi} a ${hf}.${sal>0?` El saldo a pagar es S/ ${money(sal)}.`:''} ¡Le esperamos! ⚽`;
-  case'fijo':return`Si juegan seguido, le puedo dejar los *${dias}* de ${hi} a ${hf} como horario fijo todas las semanas, así no se preocupa por la disponibilidad. ¿Le interesa? 😉`;
-  case'gracias':return`¡Hola${hola}! Gracias por jugar con nosotros en *La 10* ⚽ ¿Qué tal estuvo todo?\nCuando quieran volver, con gusto les separo su horario 😊`;
-  case'llamada':return`¡Hola! Vimos que nos llamó y no pudimos contestar, mil disculpas 🙏 ¿En qué le podemos ayudar?`;
-  }
-  return'';
-}
-const pitch=`<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="2" y="2" width="116" height="76" rx="4" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2"/><line x1="60" y1="2" x2="60" y2="78" stroke="#fff" stroke-width="2"/><circle cx="60" cy="40" r="12" fill="none" stroke="#fff" stroke-width="2"/><rect x="2" y="24" width="14" height="32" fill="none" stroke="#fff" stroke-width="2"/><rect x="104" y="24" width="14" height="32" fill="none" stroke="#fff" stroke-width="2"/><circle cx="60" cy="40" r="2.5" fill="#c8ff3d"/></svg>`;
-
-function render(){
-  const s=sede(),co=court();st.c=co.n;
-  $('sedes').innerHTML=S.map(x=>`<button class="chip" type="button" data-s="${x.id}" aria-pressed="${x.id===s.id}">${esc(x.n)}</button>`).join('');
-  $('canchas').innerHTML=s.c.map(k=>`<button class="chip" type="button" data-c="${esc(k.n)}" aria-pressed="${k.n===co.n}">${esc(k.n)}<small>${k.s}</small></button>`).join('');
-  $('f').value=st.f;hs.value=st.h;$('du').value=st.du;$('pg').value=st.pg;
-  $('nom').value=st.nom;$('cel').value=st.cel;$('ad').value=st.ad;$('tk').value=st.tk[s.id]||1;
-  const r=price(s,co,st.f,st.h,st.du),[o,c]=hoursOf(co);
-  const card=$('card');
-  if(r){
-    card.className='card';
-    const per=r.lab.length===1&&st.du!==1?` · S/ ${money(r.tot/st.du)} la hora`:'';
-    card.innerHTML=`<div><div class="big">S/ ${money(r.tot)}</div><p>${esc(s.n)} · ${esc(co.n)} (${co.s}) · ${fh(st.h)} a ${fh(st.h+st.du)}${per}</p><div class="tags">${r.lab.map(l=>`<span class="tag${l==='Promoción'?' p':''}">${l}</span>`).join('')}</div></div>${pitch}`;
-  }else{
-    card.className='card off';
-    card.innerHTML=`<div><div class="big" style="font-size:28px">Fuera de horario</div><p>${esc(co.n)} atiende de ${fh(o)} a ${fh(c)}. Elige otra hora o duración.</p></div>`;
-  }
-  $('info').innerHTML=`<div><b>Dirección</b>${esc(s.a)}</div><div><b>Teléfono de la sede</b>${esc(s.t)}</div><div><b>Horario de ${esc(co.n)}</b>${fh(o)} a ${fh(c)}</div><div><b>Tarifas por hora</b>${co.b.filter((b,i,a)=>a.findIndex(x=>x[3]===b[3])===i).map(b=>`${b[3]} S/ ${b[2]}`).join(' · ')}${s.p?' · Promo S/ 100':''}</div><div><b>Zona</b>${esc(s.z)}</div>${s.x?`<div><b>Extra</b>${esc(s.x)}</div>`:''}`;
-  $('msgs').innerHTML=M.map(([k,l])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${k===st.m}">${l}</button>`).join('');
-  const al=alts();st.alt=st.alt.filter(k=>al.some(a=>a.key===k));
-  $('alts').innerHTML=al.length?al.map(a=>`<button class="chip" type="button" data-a="${esc(a.key)}" aria-pressed="${st.alt.includes(a.key)}">${esc(a.s.n)} · ${esc(a.co.n)} <small>${a.co.s} · S/ ${money(a.tot)}</small></button>`).join(''):'<p class="hint">No hay otras canchas abiertas a esa hora.</p>';
-  $('txt').value=msg(st.m);
-  save();
-}
-async function copy(){
-  const t=$('txt').value,hint=$('hint');
-  const done=()=>{hint.innerHTML='<span class="ok">Copiado ✓</span> Pégalo en WhatsApp con Cmd + V.'};
-  try{await navigator.clipboard.writeText(t);done()}
-  catch(e){const ta=$('txt');ta.focus();ta.select();try{document.execCommand('copy')?done():hint.textContent='Texto seleccionado: cópialo con Cmd + C.'}catch(e2){hint.textContent='Texto seleccionado: cópialo con Cmd + C.'}}
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.s){st.s=b.dataset.s;st.c='';st.alt=[];render()}
-  else if(b.dataset.c){st.c=b.dataset.c;st.alt=[];render()}
-  else if(b.dataset.m){st.m=b.dataset.m;render();copy()}
-  else if(b.dataset.a){const k=b.dataset.a;st.alt=st.alt.includes(k)?st.alt.filter(x=>x!==k):[...st.alt,k];st.m='nohay';render()}
-  else if(b.id==='copiar')copy();
-  else if(b.id==='tkmas'){st.tk[st.s]=(st.tk[st.s]||1)+1;render()}
-  else if(b.id==='nuevo'){st.nom='';st.cel='';st.ad='';st.alt=[];st.m='saludo';render();$('nom').focus()}
-});
-const bind=(id,k,num)=>$(id).addEventListener('input',e=>{st[k]=num?parseFloat(e.target.value):e.target.value;render()});
-bind('h','h',1);bind('du','du',1);bind('pg','pg');bind('nom','nom');bind('cel','cel');bind('ad','ad');
-$('f').addEventListener('change',e=>{if(e.target.value){st.f=e.target.value;render()}});
-$('tk').addEventListener('change',e=>{const n=parseInt(e.target.value,10);if(n>0){st.tk[st.s]=n;render()}});
-$('h').addEventListener('change',e=>{st.h=parseFloat(e.target.value);render()});
-$('du').addEventListener('change',e=>{st.du=parseFloat(e.target.value);render()});
-render();
+const code="(()=>{if(!/canchala10\\.com$/.test(location.hostname)){location.href='https://app.canchala10.com/admin/reservations-calendar';return}const o=document.getElementById('l10');if(o){o.remove();return}const s=document.createElement('script');s.src='https://jenniferpatino-bit.github.io/central-ventas-la10/la10.js?v='+Date.now();document.body.appendChild(s)})()";
+const a=document.getElementById('bm');a.href='javascript:'+encodeURIComponent(code);
+a.addEventListener('click',e=>{e.preventDefault();a.nextElementSibling.textContent='No lo toques aquí: arrástralo a tu barra de favoritos.'});
 }
 </script>
-</body>
-</html>
+</body></html>
