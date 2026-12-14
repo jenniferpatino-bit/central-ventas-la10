@@ -47,7 +47,7 @@ function price(s,co,d,h,du){let tot=0,lab=[],promo=false;const w=d.getDay(),f=is
 
 /* ---------- estado ---------- */
 let saved={};try{saved=JSON.parse(localStorage.getItem('l10-st')||'{}')}catch(e){}
-const st={sede:S.some(s=>s.n===saved.sede)?saved.sede:'Angamos',off:0,sel:null,du:1,nom:'',cel:'',ad:'',pg:saved.pg||'Yape',tk:'',m:'precio',alt:[],other:null,week:null};
+const st={day:null,sede:S.some(s=>s.n===saved.sede)?saved.sede:'Angamos',off:0,sel:null,du:1,nom:'',cel:'',ad:'',pg:saved.pg||'Yape',tk:'',m:'precio',alt:[],other:null,week:null};
 const save=()=>{try{localStorage.setItem('l10-st',JSON.stringify({sede:st.sede,pg:st.pg}))}catch(e){}};
 
 /* ---------- interfaz ---------- */
@@ -77,6 +77,12 @@ w.innerHTML=`<style>
 #l10 table{border-collapse:collapse;width:100%;table-layout:fixed}
 #l10 th{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0;padding:4px 2px 8px;text-align:center}
 #l10 th em{display:block;font-style:normal;font-size:19px;letter-spacing:-.02em;color:#0b0b0c}
+#l10 .dh{width:100%;padding:2px 0;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0}
+#l10 .dh:hover{background:#f3f3f5}
+#l10 .o{background:#f3f3f5;color:#9a9aa0;font-weight:600}
+#l10 .dayhd{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#l10 .dayhd b{font-size:18px;text-transform:capitalize;margin-right:auto;margin-left:6px}
+#l10 .ar[disabled]{opacity:.3;cursor:default}
 #l10 th.t em{background:#b6f22e;border-radius:9px;width:34px;margin:0 auto}
 #l10 td{padding:2px;border-top:1px solid #f3f3f5;height:40px;text-align:center}
 #l10 td.h{width:56px;text-align:left;color:#9a9aa0;font-weight:600;font-size:12px;font-variant-numeric:tabular-nums}
@@ -110,7 +116,7 @@ w.innerHTML=`<style>
 #l10 .link{color:#0b0b0c;font-weight:600;text-decoration:underline;font-size:13px}
 </style>
 <div class="top"><div class="logo">LA<i>10</i></div><div class="tabs" id="l10t"></div><button class="xx" data-k="x" aria-label="Cerrar">×</button></div>
-<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint">Toca una hora libre</span></div><div id="l10g"></div></div>
+<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint">Toca un día para ver cancha por cancha</span></div><div id="l10g"></div></div>
 <div class="side" id="l10s"></div></div>`;
 document.body.appendChild(w);
 const $=s=>w.querySelector(s);
@@ -128,8 +134,9 @@ async function load(){
 function tabs(){$('#l10t').innerHTML=S.map(s=>`<button data-s="${esc(s.n)}" aria-pressed="${s.n===st.sede}">${esc(s.n)}</button>`).join('')}
 function grid(){
  const W=st.week;if(!W)return;const s=sede(),now=new Date();
+ if(st.day!=null)return dayGrid(W,s,now);
  const H=[...new Set(W.data.flatMap(m=>Object.keys(m).map(Number)))].sort((a,b)=>a-b);
- let h='<table><thead><tr><th style="width:56px"></th>'+W.ds.map(d=>`<th class="${d.getTime()===W.t0.getTime()?'t':''}">${DS[d.getDay()]}<em>${d.getDate()}</em></th>`).join('')+'</tr></thead><tbody>';
+ let h='<table><thead><tr><th style="width:56px"></th>'+W.ds.map((d,i)=>`<th class="${d.getTime()===W.t0.getTime()?'t':''}"><button class="dh" data-day="${i}" title="Ver cancha por cancha">${DS[d.getDay()]}<em>${d.getDate()}</em></button></th>`).join('')+'</tr></thead><tbody>';
  for(const k of H){h+=`<tr><td class="h">${hl(k)}</td>`;
   W.ds.forEach((d,i)=>{const m=W.data[i][k];const t=new Date(d);t.setHours(k,0,0,0);
    if(!m||t<now){h+='<td><div class="c x"></div></td>';return}
@@ -141,6 +148,19 @@ function grid(){
    h+=`<td><button class="c ${all?'f':'p'}${on}" data-i="${i}" data-h="${k}" title="${esc(fr.join(', '))}">${txt}${!all&&names.length>1?`<small>${esc(fr.join(' · '))}</small>`:''}</button></td>`});
   h+='</tr>'}
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para esta sede.</p>';
+}
+function dayGrid(W,s,now){
+ const i=st.day,d=W.ds[i],m0=W.data[i];
+ const H=Object.keys(m0).map(Number).sort((a,b)=>a-b);
+ let h=`<div class="dayhd"><button class="pill" data-k="w">‹ Semana</button><b>${DL[d.getDay()]} ${d.getDate()} ${MS[d.getMonth()]}</b><button class="ar" data-k="dp" aria-label="Día anterior"${i===0?' disabled':''}>‹</button><button class="ar" data-k="dn" aria-label="Día siguiente"${i===6?' disabled':''}>›</button></div>`;
+ h+='<table><thead><tr><th style="width:56px"></th>'+s.c.map(c=>`<th>${esc(c.s)}<em>${esc(c.n)}</em></th>`).join('')+'</tr></thead><tbody>';
+ for(const k of H){const m=m0[k];const t=new Date(d);t.setHours(k,0,0,0);h+=`<tr><td class="h">${hl(k)}</td>`;
+  s.c.forEach(c=>{const v=m[c.n];const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
+   if(!v||t<now)h+='<td><div class="c x"></div></td>';
+   else if(v==='f'){const r=price(s,c,d,k,1);h+=`<td><button class="c f${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}">Libre<small>${r?'S/ '+money(r.tot):''}</small></button></td>`}
+   else h+=`<td><div class="c o">${v==='b'?'Bloqueado':'Ocupado'}</div></td>`});
+  h+='</tr>'}
+ $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para este día.</p>';
 }
 function freeAt(i,k){const m=st.week&&st.week.data[i][k]||{};return sede().c.filter(c=>m[c.n]==='f')}
 function cur(){const s=sede();if(!st.sel)return null;const co=s.c.find(c=>c.n===st.sel.c);const d=st.week.ds[st.sel.i];return{s,co,d,k:st.sel.k}}
@@ -200,7 +220,10 @@ async function copy(btn){const t=$('#l10txt').value;let ok=false;try{await navig
 
 w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.s){st.sede=d.s;save();tabs();load()}
- else if(d.i!==undefined){const i=+d.i,k=+d.h;const fr=freeAt(i,k);const keep=st.sel&&fr.find(c=>c.n===st.sel.c);st.sel={i,k,c:keep?keep.n:(fr[0]&&fr[0].n)};st.other=null;st.alt=[];if(st.m==='saludo'||st.m==='llamada')st.m='precio';refresh()}
+ else if(d.day!==undefined){st.day=+d.day;grid()}
+ else if(d.k==='w'){st.day=null;grid()}
+ else if(d.k==='dp'||d.k==='dn'){st.day=Math.min(6,Math.max(0,st.day+(d.k==='dn'?1:-1)));grid()}
+ else if(d.i!==undefined){const i=+d.i,k=+d.h;const fr=freeAt(i,k);const keep=d.cc?fr.find(c=>c.n===d.cc):st.sel&&fr.find(c=>c.n===st.sel.c);st.sel={i,k,c:keep?keep.n:(fr[0]&&fr[0].n)};st.other=null;st.alt=[];if(st.m==='saludo'||st.m==='llamada')st.m='precio';refresh()}
  else if(d.c){st.sel.c=d.c;st.alt=[];side()}
  else if(d.m){st.m=d.m;side();copy($('#l10 .copy'))}
  else if(d.a){st.alt=st.alt.includes(d.a)?st.alt.filter(z=>z!==d.a):[...st.alt,d.a];side()}
