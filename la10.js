@@ -62,7 +62,7 @@ w.innerHTML=`<style>
 #l10 .logo{font-weight:900;font-size:20px;letter-spacing:-.03em;padding-bottom:12px}
 #l10 .logo i{font-style:normal;background:#b6f22e;border-radius:6px;padding:0 5px;margin-left:2px}
 #l10 .tabs{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-#l10 .tabs button{padding:8px 11px 12px;font-weight:600;color:#9a9aa0;border-bottom:2px solid transparent;white-space:nowrap}
+#l10 .tabs button{flex:none;padding:8px 11px 12px;font-weight:600;color:#9a9aa0;border-bottom:2px solid transparent;white-space:nowrap}
 #l10 .tabs button[aria-pressed=true]{color:#0b0b0c;border-color:#0b0b0c}
 #l10 .xx{width:34px;height:34px;border-radius:50%;background:#f3f3f5;font-size:18px;margin-bottom:10px}
 #l10 .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;overflow:hidden}
