@@ -141,6 +141,7 @@ w.innerHTML=`<style>
 #l10 .blk>*{flex-shrink:0}
 #l10 .br{overflow-y:auto!important;scrollbar-width:none}
 #l10 .pg{white-space:nowrap}
+#l10 .br span{white-space:normal!important;line-height:1.3}
 #l10 .bf{background:#eefbc9;color:#0b0b0c;box-shadow:inset 3px 0 0 #9fdc12}
 #l10 .bf b{font-size:13px}
 #l10 .bf.past{opacity:.2}
@@ -282,8 +283,8 @@ function slot(i,k){const s=sede(),m=st.week.data[i][k]||{};const L=s.c.filter(c=
 function side(){
  const x=cur();let h='';
  if(!x){h+=`<div class="lbl">CÓMO LEER EL CALENDARIO</div><div class="guide">
- <p><i class="lg kf">A1</i> <b>Verde lima:</b> cancha libre. Tócala para ver precio y armar el mensaje.</p>
- <p><i class="lg kr">A1</i> <b>Gris:</b> ya reservada. Tócala para ver quién, horario, ticket y pago.</p>
+ <p><i class="lg kf">A1</i> <b>Verde:</b> cancha libre. Tócala para ver precio y armar el mensaje.</p>
+ <p><i class="lg kr">A1</i> <b>Blanco con borde:</b> ya reservada. Tócala para ver quién, horario, ticket y pago. En la vista del día ves el nombre directo.</p>
  <p><i class="lg kr debe">A1</i> <b>Punto rojo:</b> el cliente debe saldo. <i class="lg kr nada">A1</i> <b>Borde rojo:</b> no pagó nada.</p>
  <p><i class="lg kb">A1</i> <b>Rayado:</b> bloqueada por la sede.</p>
  <p><b>"2 de 4 libres"</b> arriba de cada hora te dice cuántas canchas quedan.</p>
