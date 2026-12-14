@@ -180,9 +180,45 @@ w.innerHTML=`<style>
 #l10 .copy{width:100%;margin-top:8px;min-height:46px;border-radius:12px;background:#0b0b0c;color:#fff;font-weight:700;font-size:15px}
 #l10 .copy.ok{background:#b6f22e;color:#0b0b0c}
 #l10 .link{color:#0b0b0c;font-weight:600;text-decoration:underline;font-size:13px}
+
+#l10 .wk td,#l10 .dy td{border-top:1px solid #f4f4f6}
+#l10 .wk td{height:50px;padding:0}
+#l10 .wc{width:100%;height:100%;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4px 8px;border-radius:8px;position:relative;gap:1px}
+#l10 .wc:hover{background:#f7f7f8}
+#l10 .wc .n{font-size:12.5px;font-weight:700;color:#0b0b0c;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#l10 .wc .w{font-size:11px;color:#9a9aa0;font-weight:400;padding-left:13px;letter-spacing:.02em}
+#l10 .wc.full .n{color:#c4c4ca;font-weight:500}
+#l10 .wc.past{display:block;padding:4px 8px;font-size:11px;color:#d4d4d8;text-align:left}
+#l10 .wc.on{background:#f3f3f5;box-shadow:none}
+#l10 .gd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ccf00;flex:none}
+#l10 .od{position:absolute;top:8px;right:8px;width:5px;height:5px;border-radius:50%;background:#e5484d}
+#l10 .dy td{height:58px;padding:0}
+#l10 .blk{height:auto!important;min-height:56px;border-radius:8px;padding:6px 10px!important;background:none!important;box-shadow:none!important;overflow:visible!important;justify-content:center!important}
+#l10 .blk:hover{background:#f7f7f8!important}
+#l10 .blk.on{background:#f3f3f5!important}
+#l10 .bf b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0b0b0c}
+#l10 .bf span{color:#9a9aa0!important;opacity:1!important;padding-left:13px}
+#l10 .bf.past{opacity:.15}
+#l10 td[rowspan]{position:relative}
+#l10 .br{border-left:2px solid var(--sc)!important;border-radius:0 8px 8px 0!important;padding-left:12px!important;height:100%!important}
+#l10 .br .nm{font-size:12.5px!important}
+#l10 .br span{color:#8a8a92!important;opacity:1!important;font-size:11px!important}
+#l10 .pg{background:none!important;box-shadow:none!important;padding:0!important;margin-top:2px;font-size:11px;font-weight:600}
+#l10 .pg.ok{color:#8a8a92}
+#l10 .pg.debe,#l10 .pg.nada{color:#e5484d}
+#l10 .bb{background:none!important;color:#c4c4ca}
+#l10 .lc{border-left:1px solid #f4f4f6}
+#l10 .lc b{font-size:15px!important}
+#l10 .lg{box-shadow:none}
+#l10 i.lg.kf{background:#7ccf00;width:8px;height:8px;border-radius:50%;font-size:0;margin:0 6px 0 2px}
+#l10 i.lg.kr{background:none;box-shadow:inset 0 0 0 1px #d4d4d8;width:8px;height:8px;border-radius:50%;font-size:0;margin:0 6px 0 2px}
+#l10 i.lg.kr.debe,#l10 i.lg.kr.nada{background:#e5484d;box-shadow:none}
+#l10 i.lg.kb{width:8px;height:8px;border-radius:50%;font-size:0;margin:0 6px 0 2px;background:repeating-linear-gradient(135deg,#d4d4d8 0 2px,#fff 2px 4px)}
+#l10 .sl{box-shadow:none;background:none;border-bottom:1px solid #f0f0f2;border-radius:0;grid-template-columns:16px auto 1fr}
+#l10 .sl.on{background:#f3f3f5;border-radius:8px}
 </style>
 <div class="top"><div class="logo">LA<i>10</i></div><div class="tabs" id="l10t"></div><button class="xx" data-k="x" aria-label="Cerrar">×</button></div>
-<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><i class="lg kf">A1</i>Libre <i class="lg kr">A1</i>Reservado <i class="lg kr debe">A1</i>Debe <i class="lg kb">A1</i>Bloqueado</span></div><div id="l10g"></div></div>
+<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><i class="lg kf"></i>Libre <i class="lg kr"></i>Reservado <i class="lg kr debe"></i>Debe saldo</span></div><div id="l10g"></div></div>
 <div class="side" id="l10s"></div></div>`;
 document.body.appendChild(w);
 const $=s=>w.querySelector(s);
@@ -207,14 +243,13 @@ function grid(){
   W.ds.forEach((d,i)=>{const m=W.data[i][k];const t=new Date(d);t.setHours(k,0,0,0);
    if(!m){h+='<td></td>';return}
    const past=t<now;
-   const tot=s.c.filter(c=>m[c.n]).length,nf=s.c.filter(c=>isF(m[c.n])).length;
-   h+=`<td><div class="cnt${past?' past':''}">${past?'Pasó':nf===0?'<b class="no">Lleno</b>':nf===tot?`<b>Todo libre</b>`:`<b>${nf}</b> de ${tot} libres`}</div><div class="strip${past?' past':''}">`+s.c.map(c=>{const v=m[c.n];if(!v)return'';
-     const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
-     const L=s.c.length===1?(v.t==='f'?'Libre':v.t==='r'?shortN(v.name):'Bloq.'):lab(c.n);
-     if(v.t==='f')return past?`<span class="k kf">${esc(L)}</span>`:`<button class="k kf${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}" title="${esc(c.n)} · Libre">${esc(L)}</button>`;
-     if(v.t==='b')return`<span class="k kb" title="${esc(c.n)} · ${esc(v.desc)}">${esc(L)}</span>`;
-     const pp=pay(v);
-     return`<button class="k kr ${pp}${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}" title="${esc(c.n)} · ${esc(v.name)}${pp==='ok'?' · Pagado':pp==='debe'?' · Debe S/ '+money(v.sal):' · Sin pago'}">${esc(L)}</button>`}).join('')+'</div></td>'});
+   const L=s.c.filter(c=>m[c.n]),F=L.filter(c=>isF(m[c.n])),R=L.filter(c=>m[c.n].t==='r');
+   const owe=R.some(c=>pay(m[c.n])!=='ok');
+   const on=st.sel&&st.sel.i===i&&st.sel.k===k?' on':'';
+   const tip=L.map(c=>{const v=m[c.n];return c.n+': '+(v.t==='f'?'libre':v.t==='b'?'bloqueada':v.name+(pay(v)==='ok'?' (pagado)':pay(v)==='debe'?' (debe S/ '+money(v.sal)+')':' (sin pago)'))}).join('\n');
+   if(past){h+=`<td><span class="wc past">${F.length?F.length+' libre'+(F.length>1?'s':''):'—'}</span></td>`;return}
+   if(!F.length){h+=`<td><button class="wc full${on}" data-i="${i}" data-h="${k}" data-cc="${esc(L[0].n)}" title="${esc(tip)}"><span class="n">Lleno</span>${owe?'<i class="od"></i>':''}</button></td>`;return}
+   h+=`<td><button class="wc${on}" data-i="${i}" data-h="${k}" data-cc="${esc(F[0].n)}" title="${esc(tip)}"><span class="n"><i class="gd"></i>${L.length===1?'Libre':F.length===L.length?'Todas libres':F.length+' de '+L.length+' libres'}</span>${L.length>1&&F.length<L.length?`<span class="w">${esc(F.map(c=>lab(c.n)).join(' · '))}</span>`:''}${owe?'<i class="od" title="Hay saldo pendiente"></i>':''}</button></td>`});
   h+='</tr>'}
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para esta sede.</p>';
 }
@@ -230,7 +265,7 @@ function dayGrid(W,s,now){
   s.c.forEach(c=>{if(skip[c.n]>0){skip[c.n]--;return}
    const v=m[c.n];const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
    if(!v){h+='<td></td>';return}
-   if(v.t==='f'){const r=price(s,c,d,k,1);h+=past?'<td><div class="blk bf past" style="height:'+(RH-6)+'px"></div></td>':`<td><button class="blk bf${on}" style="height:${RH-6}px" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><b>Libre</b><span>S/ ${r?money(r.tot):'—'}${r?' · '+r.lab.join(', ').toLowerCase():''}</span></button></td>`;return}
+   if(v.t==='f'){const r=price(s,c,d,k,1);h+=past?'<td><div class="blk bf past" style="height:'+(RH-6)+'px"></div></td>':`<td><button class="blk bf${on}" style="height:${RH-6}px" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><b><i class="gd"></i>Libre</b><span>S/ ${r?money(r.tot):'—'}${r?' · '+r.lab.join(', ').toLowerCase():''}</span></button></td>`;return}
    let n=1;if(v.t==='r'){while(ri+n<H.length){const nx=m0[H[ri+n]][c.n];if(nx&&nx.t==='r'&&nx.rid===v.rid)n++;else break}}
    skip[c.n]=n-1;
    if(v.t==='b'){h+=`<td rowspan="${n}"><div class="blk bb" style="height:${n*RH-6}px"><b>Bloqueado</b><span>${esc(v.desc)}</span></div></td>`;return}
@@ -238,7 +273,7 @@ function dayGrid(W,s,now){
    h+=`<td rowspan="${n}"><button class="blk br ${pp}${past?' past':''}${on}" style="height:${n*RH-6}px;--sc:${esc(v.col)}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}">
      <b class="nm">${esc(v.name.toLowerCase())}</b>
      <span>${esc(v.ini&&v.fin?v.ini+' – '+v.fin:hl(k))}${v.tk?' · '+esc(v.tk):''}${v.pm?' · '+esc(v.pm):''}</span>
-     ${pp==='ok'?`<i class="pg ok">✓ Pagado S/ ${money(v.paid)}</i>`:pp==='debe'?`<i class="pg debe">Debe S/ ${money(v.sal)} de S/ ${money(v.tot)}</i>`:`<i class="pg nada">Sin pago · S/ ${money(v.tot)}</i>`}</button></td>`});
+     ${pp==='ok'?`<i class="pg ok">Pagado S/ ${money(v.paid)}</i>`:pp==='debe'?`<i class="pg debe">Debe S/ ${money(v.sal)} de S/ ${money(v.tot)}</i>`:`<i class="pg nada">Sin pago · S/ ${money(v.tot)}</i>`}</button></td>`});
   {const tot=s.c.filter(c=>m[c.n]).length,nf=s.c.filter(c=>isF(m[c.n])).length;h+=`<td class="lc${past?' past':''}">${nf===0?'<b class="no">Lleno</b>':`<b>${nf}</b> de ${tot}`}<span>${tot-nf} ocupada${tot-nf===1?'':'s'}</span></td>`}
   h+='</tr>'});
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para este día.</p>';
@@ -283,12 +318,11 @@ function slot(i,k){const s=sede(),m=st.week.data[i][k]||{};const L=s.c.filter(c=
 function side(){
  const x=cur();let h='';
  if(!x){h+=`<div class="lbl">CÓMO LEER EL CALENDARIO</div><div class="guide">
- <p><i class="lg kf">A1</i> <b>Verde:</b> cancha libre. Tócala para ver precio y armar el mensaje.</p>
- <p><i class="lg kr">A1</i> <b>Blanco con borde:</b> ya reservada. Tócala para ver quién, horario, ticket y pago. En la vista del día ves el nombre directo.</p>
- <p><i class="lg kr debe">A1</i> <b>Punto rojo:</b> el cliente debe saldo. <i class="lg kr nada">A1</i> <b>Borde rojo:</b> no pagó nada.</p>
- <p><i class="lg kb">A1</i> <b>Rayado:</b> bloqueada por la sede.</p>
- <p><b>"2 de 4 libres"</b> arriba de cada hora te dice cuántas canchas quedan.</p>
- <p>Toca el <b>día</b> (ej. JUE 17) para verlo cancha por cancha con todo el detalle.</p></div>`}
+ <p><i class="lg kf"></i><b>Punto verde:</b> hay canchas libres. Debajo ves cuáles (A1 · B3…).</p>
+ <p><b>Lleno</b> en gris: no queda ninguna a esa hora.</p>
+ <p><i class="lg kr debe"></i><b>Punto rojo</b> en la esquina: alguna reserva de esa hora debe saldo.</p>
+ <p>Pasa el mouse sobre una hora para ver <b>quién tiene cada cancha</b>.</p>
+ <p>Toca el <b>día</b> (ej. JUE 17) para verlo cancha por cancha: nombre, horario, ticket y pago.</p></div>`}
  else if(at(st.sel.i,x.k,st.sel.c)&&at(st.sel.i,x.k,st.sel.c).t==='r'){const v=at(st.sel.i,x.k,st.sel.c),pp=pay(v);
   h+=slot(st.sel.i,x.k)+`<div class="lbl">${DS[x.d.getDay()]} ${x.d.getDate()} ${MS[x.d.getMonth()]} · ${esc(st.sel.c)}</div><div class="rcard" style="--sc:${esc(v.col)}"><div class="rn">${esc(v.name.toLowerCase())}</div><div class="sub">${esc(v.ini&&v.fin?v.ini+' – '+v.fin:hl(x.k))}</div>
   <dl><dt>Ticket</dt><dd>${esc(v.tk||'—')}</dd><dt>Total</dt><dd>S/ ${money(v.tot)}</dd><dt>Pagado</dt><dd>S/ ${money(v.paid)}${v.pm?' · '+esc(v.pm):''}</dd><dt>Saldo</dt><dd class="${pp}">${pp==='ok'?'Pagado ✓':'S/ '+money(v.sal)}</dd></dl>${v.url?`<a class="link" href="${esc(v.url)}" target="_blank" rel="noopener">Abrir reserva en el sistema ↗</a>`:''}</div><p class="sub" style="margin-top:10px">Para recordatorio o gracias, elige el mensaje abajo.</p>`}
