@@ -171,8 +171,8 @@ function altOptions(){const x=cur();if(!x)return[];const out=[],s=x.s;
  const co=x.co||s.c[0];[-2,-1,1,2].forEach(dh=>{const k=x.k+dh;if(freeAt(st.sel.i,k).some(c=>c.n===co.n)){const r=price(s,co,x.d,k,st.du);r&&out.push(`${s.n}, cancha ${co.n} a las ${hl(k)} · S/ ${money(r.tot)}`)}});
  (st.other||[]).forEach(o=>out.push(o));return out}
 async function loadOther(){const x=cur();if(!x)return;st.other=['…'];side();
- const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};s.c.filter(c=>mm[c.n]==='f').forEach(c=>{const r=price(s,c,x.d,x.k,st.du);r&&res.push(`${s.n}, cancha ${c.n} (${c.s}) a las ${hl(x.k)} · S/ ${money(r.tot)}`)})}catch(e){}}));
- st.other=res.length?res:[];side()}
+ const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};const fc=s.c.filter(c=>mm[c.n]==='f');if(fc.length){const r=price(s,fc[0],x.d,x.k,st.du);r&&res.push(`${s.n} a las ${hl(x.k)}: ${fc.map(c=>c.n).join(', ')} (${[...new Set(fc.map(c=>c.s))].join('/')}) · S/ ${money(r.tot)}`)}}catch(e){}}));
+ st.other=S.map(z=>res.find(t=>t.startsWith(z.n+' a las'))).filter(Boolean);side()}
 function side(){
  const x=cur();let h='';
  if(!x){h+=`<div class="lbl">RESERVA</div><p class="sub">Toca una hora libre del calendario para ver canchas y precio.</p>`}
