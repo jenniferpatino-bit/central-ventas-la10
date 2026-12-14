@@ -37,8 +37,20 @@ async function day(d,s){const k=iso(d)+'|'+s.n;if(cache[k])return cache[k];
  const r=await fetch('/admin/reservations-calendar?'+new URLSearchParams({date:fmt(d),filter_courts:s.c.map(c=>c.id).join(',')}),{headers:{'X-Inertia':'true','X-Inertia-Version':ver,'X-Requested-With':'XMLHttpRequest'},credentials:'same-origin'});
  if(!r.ok)throw new Error('el sistema respondió '+r.status);
  const j=await r.json();const m={};
- j.props.list_data.items.courts.forEach(c=>c.hours.forEach(h=>{if(!('is_reserved' in h))return;const n=parseInt(h.time_start,10);const kk=n<6?n+24:n;(m[kk]=m[kk]||{})[c.court.name]=h.is_blocked?'b':h.is_reserved?'r':'f'}));
+ j.props.list_data.items.courts.forEach(c=>c.hours.forEach(h=>{if(!('is_reserved' in h))return;const n=parseInt(h.time_start,10);const kk=n<6?n+24:n;(m[kk]=m[kk]||{})[c.court.name]=cell(h)}));
  return cache[k]=m;}
+const num=v=>parseFloat(String(v||'0').replace(/,/g,''))||0;
+function cell(h){
+ if(h.is_blocked)return{t:'b',desc:(h.blocked_hour_data&&h.blocked_hour_data.description)||'Bloqueado'};
+ if(!h.is_reserved)return{t:'f'};
+ const R=(h.reserved_hours_data||[])[0]||{},P=R.reservation_payment_details||{};
+ const pays=R.reservation_payments_data||{},tk=Object.keys(pays)[0]||'';
+ const tot=num(P.formatted_gross_total_amount),paid=num(P.paid_amount_data&&P.paid_amount_data.formatted_payments_paid_amount),sal=num(P.pending_account_status_data&&P.pending_account_status_data.formatted_remaining_balance);
+ return{t:'r',rid:R.reservation_id,name:(R.client&&R.client.full_name)||'Reservado',col:(R.account_status_data&&R.account_status_data.background_hex_color)||'#c9c9cf',tk,pm:tk&&pays[tk][0]?pays[tk][0].payment_method:'',tot,paid,sal,ini:R.formatted_time_start||'',fin:R.formatted_time_end||'',url:R.reservation_edit_route||'',n:(h.reserved_hours_data||[]).length}}
+const isF=v=>v&&v.t==='f';
+const pay=v=>v.t!=='r'?'':v.sal<=0?'ok':v.paid>0?'debe':'nada';
+const shortN=n=>{const p=String(n).trim().split(/\s+/);return p.length>2?p[0]+' '+p[2]:p.join(' ')};
+const lab=n=>/^[A-Z]\d$/.test(n)?n:(n.match(/\d+$/)||[n])[0];
 function price(s,co,d,h,du){let tot=0,lab=[],promo=false;const w=d.getDay(),f=iso(d);
  for(let t=h;t<h+du-1e-9;t+=.5){const b=co.b.find(b=>t>=b[0]&&t<b[1]);if(!b)return null;let p=b[2],l=b[3];const P=s.p;
   if(P&&t>=P.from&&P.days.includes(w)&&f>=P.start&&f<=P.end){p=P.price;l='Promo';promo=true}
@@ -74,7 +86,7 @@ w.innerHTML=`<style>
 #l10 .ar{width:32px;height:32px;border-radius:50%;background:#f3f3f5;font-size:16px}
 #l10 .pill{padding:5px 12px;border-radius:999px;background:#f3f3f5;font-weight:600;font-size:13px}
 #l10 .hint{margin-left:auto;color:#9a9aa0;font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#l10 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:8px;box-shadow:0 0 0 1px #ececef inset}
+#l10 .lg{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:18px;border-radius:5px;font-size:10px;margin-left:8px;position:relative}
 #l10 table{border-collapse:collapse;width:100%;table-layout:fixed}
 #l10 th{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0;padding:4px 2px 8px;text-align:center}
 #l10 th em{display:block;font-style:normal;font-size:19px;letter-spacing:-.02em;color:#0b0b0c}
@@ -94,6 +106,54 @@ w.innerHTML=`<style>
 #l10 .f:hover,#l10 .p:hover{filter:brightness(.95)}
 #l10 .on,#l10 .p.on{box-shadow:0 0 0 2px #0b0b0c inset}
 #l10 .ms{padding:40px;text-align:center;color:#9a9aa0}
+#l10 .wk td{height:58px;padding:3px 2px;vertical-align:top}
+#l10 .cnt{font-size:11px;color:#8a8a92;text-align:left;padding:2px 3px 3px;white-space:nowrap}
+#l10 .cnt b{color:#0b0b0c;font-weight:800}#l10 .cnt b.no{color:#b4b4ba;font-weight:600}
+#l10 .cnt.past{opacity:.35}
+#l10 .strip{display:flex;gap:3px;height:28px}
+#l10 .strip.past{opacity:.25}
+#l10 .k{flex:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:11px;white-space:nowrap;overflow:hidden;padding:0 2px;position:relative}
+#l10 .kf{background:#b6f22e;color:#0b0b0c;font-weight:800}
+#l10 .kr{background:#f1f1f3;color:#8a8a92;font-weight:400}
+#l10 .kr.debe::after,#l10 .kr.nada::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#e5484d}
+#l10 .kr.nada{box-shadow:0 0 0 1.5px #e5484d inset}
+#l10 .kb{background:repeating-linear-gradient(135deg,#f1f1f3 0 3px,#fff 3px 6px);color:#b4b4ba}
+#l10 .k.on{box-shadow:0 0 0 2px #0b0b0c inset}
+#l10 .kf:hover{filter:brightness(.94)}#l10 .kr:hover{background:#e7e7ea}
+#l10 .stats{display:flex;gap:18px;margin:-4px 0 12px;color:#9a9aa0;font-size:13px}
+#l10 .stats b{color:#0b0b0c;font-size:16px}
+#l10 .dy td{height:84px;padding:3px;vertical-align:top}
+#l10 .lc{text-align:left;padding:10px 6px!important;font-size:12px;color:#8a8a92}
+#l10 .lc b{display:block;font-size:20px;font-weight:800;color:#0b0b0c;letter-spacing:-.02em}#l10 .lc b.no{font-size:14px;color:#b4b4ba}
+#l10 .lc span{display:block}#l10 .lc.past{opacity:.35}
+#l10 .ri{font-size:10px!important;font-weight:700;letter-spacing:.05em;opacity:.5!important}
+#l10 .nm{text-transform:capitalize;white-space:normal!important;line-height:1.2;font-size:13px!important}
+#l10 .slot{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+#l10 .sl{display:grid;grid-template-columns:30px auto 1fr;align-items:center;gap:8px;text-align:left;padding:7px 8px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #ececef}
+#l10 .sl span{color:#8a8a92;font-size:12px;text-align:right}
+#l10 .sl.on{box-shadow:0 0 0 2px #0b0b0c}
+#l10 .sl .lg{margin:0}
+#l10 .guide p{margin:0 0 10px;color:#55555c;font-size:13px;line-height:1.5}
+#l10 .guide .lg{margin:0 2px 0 0;vertical-align:-3px}
+#l10 .blk{width:100%;height:78px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4px 10px;overflow:hidden;gap:1px}
+#l10 .blk b{font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#l10 .blk span{font-size:11px;font-weight:400;color:inherit;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#l10 .bf{background:#b6f22e;color:#0b0b0c}
+#l10 .bf.past{opacity:.2}
+#l10 .br{background:#fafafa;color:#0b0b0c;box-shadow:inset 4px 0 0 var(--sc),inset 0 0 0 1px #ececef;justify-content:flex-start;padding:8px 10px 8px 14px}
+#l10 .br b{font-weight:700;text-transform:capitalize}
+#l10 .br.past{opacity:.45}
+#l10 .br.on{box-shadow:inset 4px 0 0 var(--sc),inset 0 0 0 2px #0b0b0c}
+#l10 .pg{font-style:normal;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+#l10 .pg.ok{background:#0b0b0c;color:#fff}
+#l10 .pg.debe{background:#e5484d;color:#fff}
+#l10 .pg.nada{box-shadow:inset 0 0 0 1.5px #e5484d;color:#e5484d}
+#l10 .bb{background:repeating-linear-gradient(135deg,#f1f1f3 0 4px,#fff 4px 8px);color:#9a9aa0;align-items:center;justify-content:center}
+#l10 .rcard{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:inset 5px 0 0 var(--sc),0 0 0 1px #ececef}
+#l10 .rn{font-size:20px;font-weight:800;letter-spacing:-.02em;text-transform:capitalize}
+#l10 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 10px;font-size:13px}
+#l10 dt{color:#9a9aa0}#l10 dd{margin:0;font-weight:600}
+#l10 dd.debe,#l10 dd.nada{color:#e5484d}
 #l10 .lbl{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9a9aa0;margin:18px 0 8px}
 #l10 .lbl:first-child{margin-top:0}
 #l10 .big{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
@@ -117,7 +177,7 @@ w.innerHTML=`<style>
 #l10 .link{color:#0b0b0c;font-weight:600;text-decoration:underline;font-size:13px}
 </style>
 <div class="top"><div class="logo">LA<i>10</i></div><div class="tabs" id="l10t"></div><button class="xx" data-k="x" aria-label="Cerrar">×</button></div>
-<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><i class="sw f"></i>Libre <i class="sw p"></i>Solo esas canchas <i class="sw"></i>Lleno</span></div><div id="l10g"></div></div>
+<div class="main"><div class="cal"><div class="nav"><button class="ar" data-k="p" aria-label="Semana anterior">‹</button><b id="l10r"></b><button class="ar" data-k="n" aria-label="Semana siguiente">›</button><button class="pill" data-k="h">Hoy</button><span class="hint"><i class="lg kf">A1</i>Libre <i class="lg kr">A1</i>Reservado <i class="lg kr debe">A1</i>Debe <i class="lg kb">A1</i>Bloqueado</span></div><div id="l10g"></div></div>
 <div class="side" id="l10s"></div></div>`;
 document.body.appendChild(w);
 const $=s=>w.querySelector(s);
@@ -137,16 +197,19 @@ function grid(){
  const W=st.week;if(!W)return;const s=sede(),now=new Date();
  if(st.day!=null)return dayGrid(W,s,now);
  const H=[...new Set(W.data.flatMap(m=>Object.keys(m).map(Number)))].sort((a,b)=>a-b);
- let h='<table><thead><tr><th style="width:56px"></th>'+W.ds.map((d,i)=>`<th class="${d.getTime()===W.t0.getTime()?'t':''}"><button class="dh" data-day="${i}" title="Ver cancha por cancha">${DS[d.getDay()]}<em>${d.getDate()}</em></button></th>`).join('')+'</tr></thead><tbody>';
+ let h='<table class="wk"><thead><tr><th style="width:56px"></th>'+W.ds.map((d,i)=>`<th class="${d.getTime()===W.t0.getTime()?'t':''}"><button class="dh" data-day="${i}" title="Ver cancha por cancha">${DS[d.getDay()]}<em>${d.getDate()}</em></button></th>`).join('')+'</tr></thead><tbody>';
  for(const k of H){h+=`<tr><td class="h">${hl(k)}</td>`;
   W.ds.forEach((d,i)=>{const m=W.data[i][k];const t=new Date(d);t.setHours(k,0,0,0);
-   if(!m||t<now){h+='<td><div class="c x"></div></td>';return}
-   const names=s.c.map(c=>c.n).filter(n=>m[n]);const fr=names.filter(n=>m[n]==='f');
-   const on=st.sel&&st.sel.i===i&&st.sel.k===k?' on':'';
-   if(!fr.length){h+=`<td><div class="c x${on}"></div></td>`;return}
-   const all=fr.length===names.length;
-   const txt=all?'Libre':fr.join('  ');
-   h+=`<td><button class="c ${all?'f':'p'}${on}" data-i="${i}" data-h="${k}" title="Libres: ${esc(fr.join(', '))}">${esc(txt)}</button></td>`});
+   if(!m){h+='<td></td>';return}
+   const past=t<now;
+   const tot=s.c.filter(c=>m[c.n]).length,nf=s.c.filter(c=>isF(m[c.n])).length;
+   h+=`<td><div class="cnt${past?' past':''}">${past?'Pasó':nf===0?'<b class="no">Lleno</b>':nf===tot?`<b>Todo libre</b>`:`<b>${nf}</b> de ${tot} libres`}</div><div class="strip${past?' past':''}">`+s.c.map(c=>{const v=m[c.n];if(!v)return'';
+     const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
+     const L=s.c.length===1?(v.t==='f'?'Libre':v.t==='r'?shortN(v.name):'Bloq.'):lab(c.n);
+     if(v.t==='f')return past?`<span class="k kf">${esc(L)}</span>`:`<button class="k kf${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}" title="${esc(c.n)} · Libre">${esc(L)}</button>`;
+     if(v.t==='b')return`<span class="k kb" title="${esc(c.n)} · ${esc(v.desc)}">${esc(L)}</span>`;
+     const pp=pay(v);
+     return`<button class="k kr ${pp}${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}" title="${esc(c.n)} · ${esc(v.name)}${pp==='ok'?' · Pagado':pp==='debe'?' · Debe S/ '+money(v.sal):' · Sin pago'}">${esc(L)}</button>`}).join('')+'</div></td>'});
   h+='</tr>'}
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para esta sede.</p>';
 }
@@ -154,18 +217,31 @@ function dayGrid(W,s,now){
  const i=st.day,d=W.ds[i],m0=W.data[i];
  const H=Object.keys(m0).map(Number).sort((a,b)=>a-b);
  let h=`<div class="dayhd"><button class="pill" data-k="w">‹ Semana</button><b>${DL[d.getDay()]} ${d.getDate()} ${MS[d.getMonth()]}</b><button class="ar" data-k="dp" aria-label="Día anterior"${i===0?' disabled':''}>‹</button><button class="ar" data-k="dn" aria-label="Día siguiente"${i===6?' disabled':''}>›</button></div>`;
- h+='<table><thead><tr><th style="width:56px"></th>'+s.c.map(c=>`<th>${esc(c.s)}<em>${esc(c.n)}</em></th>`).join('')+'</tr></thead><tbody>';
- for(const k of H){const m=m0[k];const t=new Date(d);t.setHours(k,0,0,0);h+=`<tr><td class="h">${hl(k)}</td>`;
-  s.c.forEach(c=>{const v=m[c.n];const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
-   if(!v||t<now)h+='<td><div class="c x"></div></td>';
-   else if(v==='f'){const r=price(s,c,d,k,1);h+=`<td><button class="c f${on}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}">Libre<small>${r?'S/ '+money(r.tot):''}</small></button></td>`}
-   else h+=`<td><div class="c o">${v==='b'?'Bloqueado':'Ocupado'}</div></td>`});
-  h+='</tr>'}
+ const free=H.reduce((a,k)=>a+s.c.filter(c=>isF(m0[k][c.n])).length,0),res=new Set();H.forEach(k=>s.c.forEach(c=>{const v=m0[k][c.n];v&&v.t==='r'&&res.add(v.rid)}));
+ h+=`<div class="stats"><span><b>${free}</b> horas libres</span><span><b>${res.size}</b> reservas</span></div>`;
+ h+='<table class="dy"><thead><tr><th style="width:56px"></th>'+s.c.map(c=>`<th>${esc(c.s)}<em>${esc(c.n)}</em></th>`).join('')+'<th style="width:78px">LIBRES</th></tr></thead><tbody>';const RH=84;
+ const skip={};
+ H.forEach((k,ri)=>{const m=m0[k];const t=new Date(d);t.setHours(k,0,0,0);const past=t<now;h+=`<tr><td class="h">${hl(k)}</td>`;
+  s.c.forEach(c=>{if(skip[c.n]>0){skip[c.n]--;return}
+   const v=m[c.n];const on=st.sel&&st.sel.i===i&&st.sel.k===k&&st.sel.c===c.n?' on':'';
+   if(!v){h+='<td></td>';return}
+   if(v.t==='f'){const r=price(s,c,d,k,1);h+=past?'<td><div class="blk bf past" style="height:'+(RH-6)+'px"></div></td>':`<td><button class="blk bf${on}" style="height:${RH-6}px" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><b>LIBRE</b><span>${esc(c.n)} · ${esc(c.s)}</span><span>S/ ${r?money(r.tot):'—'} la hora${r?' · '+r.lab.join(', '):''}</span></button></td>`;return}
+   let n=1;if(v.t==='r'){while(ri+n<H.length){const nx=m0[H[ri+n]][c.n];if(nx&&nx.t==='r'&&nx.rid===v.rid)n++;else break}}
+   skip[c.n]=n-1;
+   if(v.t==='b'){h+=`<td rowspan="${n}"><div class="blk bb" style="height:${n*RH-6}px"><b>Bloqueado</b><span>${esc(v.desc)}</span></div></td>`;return}
+   const pp=pay(v);
+   h+=`<td rowspan="${n}"><button class="blk br ${pp}${past?' past':''}${on}" style="height:${n*RH-6}px;--sc:${esc(v.col)}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}">
+     <span class="ri">RESERVADO · ${esc(v.ini&&v.fin?v.ini+' a '+v.fin:hl(k))}</span><b class="nm">${esc(v.name.toLowerCase())}</b>
+     <span>${v.tk?'Ticket '+esc(v.tk):'Sin ticket'}${v.pm?' · '+esc(v.pm):''}</span>
+     ${pp==='ok'?`<i class="pg ok">Pagado S/ ${money(v.paid)}</i>`:pp==='debe'?`<i class="pg debe">Debe S/ ${money(v.sal)} de S/ ${money(v.tot)}</i>`:`<i class="pg nada">Sin pago · S/ ${money(v.tot)}</i>`}</button></td>`});
+  {const tot=s.c.filter(c=>m[c.n]).length,nf=s.c.filter(c=>isF(m[c.n])).length;h+=`<td class="lc${past?' past':''}">${nf===0?'<b class="no">Lleno</b>':`<b>${nf}</b> de ${tot}`}<span>${tot-nf} ocupada${tot-nf===1?'':'s'}</span></td>`}
+  h+='</tr>'});
  $('#l10g').innerHTML=H.length?h+'</tbody></table>':'<p class="ms">Sin horarios para este día.</p>';
 }
-function freeAt(i,k){const m=st.week&&st.week.data[i][k]||{};return sede().c.filter(c=>m[c.n]==='f')}
+function freeAt(i,k){const m=st.week&&st.week.data[i][k]||{};return sede().c.filter(c=>isF(m[c.n]))}
+function at(i,k,n){const m=st.week&&st.week.data[i][k];return m&&m[n]}
 function cur(){const s=sede();if(!st.sel)return null;const co=s.c.find(c=>c.n===st.sel.c);const d=st.week.ds[st.sel.i];return{s,co,d,k:st.sel.k}}
-function freeRun(i,k,n,du){for(let t=k;t<k+du-1e-9;t+=1){const m=st.week.data[i][Math.floor(t)];if(!m||m[n]!=='f')return false}return true}
+function freeRun(i,k,n,du){for(let t=k;t<k+du-1e-9;t+=1){const m=st.week.data[i][Math.floor(t)];if(!m||!isF(m[n]))return false}return true}
 function msg(){
  const x=cur(),N=st.nom.trim(),hola=N?', '+N:'';
  const s=sede();
@@ -192,13 +268,27 @@ function altOptions(){const x=cur();if(!x)return[];const out=[],s=x.s;
  const co=x.co||s.c[0];[-2,-1,1,2].forEach(dh=>{const k=x.k+dh;if(freeAt(st.sel.i,k).some(c=>c.n===co.n)){const r=price(s,co,x.d,k,st.du);r&&out.push(`${s.n}, cancha ${co.n} a las ${hl(k)} · S/ ${money(r.tot)}`)}});
  (st.other||[]).forEach(o=>out.push(o));return out}
 async function loadOther(){const x=cur();if(!x)return;st.other=['…'];side();
- const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};const fc=s.c.filter(c=>mm[c.n]==='f');if(fc.length){const r=price(s,fc[0],x.d,x.k,st.du);r&&res.push(`${s.n} a las ${hl(x.k)}: ${fc.map(c=>c.n).join(', ')} (${[...new Set(fc.map(c=>c.s))].join('/')}) · S/ ${money(r.tot)}`)}}catch(e){}}));
+ const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};const fc=s.c.filter(c=>isF(mm[c.n]));if(fc.length){const r=price(s,fc[0],x.d,x.k,st.du);r&&res.push(`${s.n} a las ${hl(x.k)}: ${fc.map(c=>c.n).join(', ')} (${[...new Set(fc.map(c=>c.s))].join('/')}) · S/ ${money(r.tot)}`)}}catch(e){}}));
  st.other=S.map(z=>res.find(t=>t.startsWith(z.n+' a las'))).filter(Boolean);side()}
+function slot(i,k){const s=sede(),m=st.week.data[i][k]||{};const L=s.c.filter(c=>m[c.n]);const nf=L.filter(c=>isF(m[c.n])).length;const d=st.week.ds[i];
+ return`<div class="lbl">A LAS ${hl(k).toUpperCase()} EN ${s.n.toUpperCase()} · ${nf} DE ${L.length} LIBRES</div><div class="slot">`+L.map(c=>{const v=m[c.n],pp=pay(v);const r=price(s,c,d,k,1);
+  return v.t==='f'?`<button class="sl${st.sel.c===c.n?' on':''}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><i class="lg kf">${esc(lab(c.n))}</i><b>Libre</b><span>${esc(c.s)} · S/ ${r?money(r.tot):'—'}</span></button>`
+  :v.t==='b'?`<div class="sl"><i class="lg kb">${esc(lab(c.n))}</i><b>Bloqueado</b><span>${esc(v.desc)}</span></div>`
+  :`<button class="sl${st.sel.c===c.n?' on':''}" data-i="${i}" data-h="${k}" data-cc="${esc(c.n)}"><i class="lg kr ${pp}">${esc(lab(c.n))}</i><b class="nm">${esc(v.name.toLowerCase())}</b><span>${esc(v.ini&&v.fin?v.ini+' a '+v.fin:'')} · ${pp==='ok'?'Pagado':pp==='debe'?'Debe S/ '+money(v.sal):'Sin pago'}</span></button>`}).join('')+'</div>'}
 function side(){
  const x=cur();let h='';
- if(!x){h+=`<div class="lbl">RESERVA</div><p class="sub">Toca una hora libre del calendario para ver canchas y precio.</p>`}
+ if(!x){h+=`<div class="lbl">CÓMO LEER EL CALENDARIO</div><div class="guide">
+ <p><i class="lg kf">A1</i> <b>Verde lima:</b> cancha libre. Tócala para ver precio y armar el mensaje.</p>
+ <p><i class="lg kr">A1</i> <b>Gris:</b> ya reservada. Tócala para ver quién, horario, ticket y pago.</p>
+ <p><i class="lg kr debe">A1</i> <b>Punto rojo:</b> el cliente debe saldo. <i class="lg kr nada">A1</i> <b>Borde rojo:</b> no pagó nada.</p>
+ <p><i class="lg kb">A1</i> <b>Rayado:</b> bloqueada por la sede.</p>
+ <p><b>"2 de 4 libres"</b> arriba de cada hora te dice cuántas canchas quedan.</p>
+ <p>Toca el <b>día</b> (ej. JUE 17) para verlo cancha por cancha con todo el detalle.</p></div>`}
+ else if(at(st.sel.i,x.k,st.sel.c)&&at(st.sel.i,x.k,st.sel.c).t==='r'){const v=at(st.sel.i,x.k,st.sel.c),pp=pay(v);
+  h+=slot(st.sel.i,x.k)+`<div class="lbl">${DS[x.d.getDay()]} ${x.d.getDate()} ${MS[x.d.getMonth()]} · ${esc(st.sel.c)}</div><div class="rcard" style="--sc:${esc(v.col)}"><div class="rn">${esc(v.name.toLowerCase())}</div><div class="sub">${esc(v.ini&&v.fin?v.ini+' – '+v.fin:hl(x.k))}</div>
+  <dl><dt>Ticket</dt><dd>${esc(v.tk||'—')}</dd><dt>Total</dt><dd>S/ ${money(v.tot)}</dd><dt>Pagado</dt><dd>S/ ${money(v.paid)}${v.pm?' · '+esc(v.pm):''}</dd><dt>Saldo</dt><dd class="${pp}">${pp==='ok'?'Pagado ✓':'S/ '+money(v.sal)}</dd></dl>${v.url?`<a class="link" href="${esc(v.url)}" target="_blank" rel="noopener">Abrir reserva en el sistema ↗</a>`:''}</div><p class="sub" style="margin-top:10px">Para recordatorio o gracias, elige el mensaje abajo.</p>`}
  else{const fr=freeAt(st.sel.i,x.k);
-  h+=`<div class="lbl">${DS[x.d.getDay()]} ${x.d.getDate()} ${MS[x.d.getMonth()]} · ${hl(x.k)}</div><div class="chips">${x.s.c.map(c=>{const f=fr.some(z=>z.n===c.n);return f?`<button class="chip" data-c="${esc(c.n)}" aria-pressed="${x.co&&x.co.n===c.n}">${esc(c.n)}<small>${c.s}</small></button>`:''}).join('')||'<span class="sub">Sin canchas libres</span>'}</div>`;
+  h+=slot(st.sel.i,x.k)+`<div class="lbl">${DS[x.d.getDay()]} ${x.d.getDate()} ${MS[x.d.getMonth()]} · ${hl(x.k)}</div><div class="chips">${x.s.c.map(c=>{const f=fr.some(z=>z.n===c.n);return f?`<button class="chip" data-c="${esc(c.n)}" aria-pressed="${x.co&&x.co.n===c.n}">${esc(c.n)}<small>${c.s}</small></button>`:''}).join('')||'<span class="sub">Sin canchas libres</span>'}</div>`;
   if(x.co){const r=price(x.s,x.co,x.d,x.k,st.du);
    h+=`<div style="margin-top:16px">${r?`<div class="big">S/ ${money(r.tot)}</div><div class="sub">${esc(x.s.n)} · ${esc(x.co.n)} (${x.co.s}) · ${hl(x.k)} a ${hl(x.k+st.du)}</div><div class="tags">${r.lab.map(l=>`<span class="tag${l==='Promo'?' g':''}">${l}</span>`).join('')}</div>`:'<div class="warn">Fuera del horario de la cancha.</div>'}${r&&!freeRun(st.sel.i,x.k,x.co.n,st.du)?'<div class="warn">Ojo: la cancha no está libre todo ese tiempo.</div>':''}</div>`}}
  h+=`<div class="lbl">CLIENTE</div><div class="grid">
@@ -224,7 +314,8 @@ w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  else if(d.day!==undefined){st.day=+d.day;grid()}
  else if(d.k==='w'){st.day=null;grid()}
  else if(d.k==='dp'||d.k==='dn'){st.day=Math.min(6,Math.max(0,st.day+(d.k==='dn'?1:-1)));grid()}
- else if(d.i!==undefined){const i=+d.i,k=+d.h;const fr=freeAt(i,k);const keep=d.cc?fr.find(c=>c.n===d.cc):st.sel&&fr.find(c=>c.n===st.sel.c);st.sel={i,k,c:keep?keep.n:(fr[0]&&fr[0].n)};st.other=null;st.alt=[];if(st.m==='saludo'||st.m==='llamada')st.m='precio';refresh()}
+ else if(d.i!==undefined){const i=+d.i,k=+d.h;const fr=freeAt(i,k);const v=d.cc&&at(i,k,d.cc);if(v&&v.t==='r'){st.sel={i,k,c:d.cc};st.nom=shortN(v.name).split(' ')[0].replace(/^./,c=>c)+'';st.nom=st.nom.charAt(0)+st.nom.slice(1).toLowerCase();st.tk=v.tk;st.du=Math.max(1,(parseInt(v.fin)||k+1)-(parseInt(v.ini)||k)||1);if(!['recordatorio','gracias','ubicacion','ticket','fijo'].includes(st.m))st.m='recordatorio';refresh();return}
+ const keep=d.cc?fr.find(c=>c.n===d.cc):st.sel&&fr.find(c=>c.n===st.sel.c);st.sel={i,k,c:keep?keep.n:(fr[0]&&fr[0].n)};st.other=null;st.alt=[];if(['saludo','llamada','recordatorio','gracias'].includes(st.m))st.m='precio';refresh()}
  else if(d.c){st.sel.c=d.c;st.alt=[];side()}
  else if(d.m){st.m=d.m;side();copy($('#l10 .copy'))}
  else if(d.a){st.alt=st.alt.includes(d.a)?st.alt.filter(z=>z!==d.a):[...st.alt,d.a];side()}
