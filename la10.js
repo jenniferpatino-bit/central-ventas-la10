@@ -171,7 +171,7 @@ function altOptions(){const x=cur();if(!x)return[];const out=[],s=x.s;
  const co=x.co||s.c[0];[-2,-1,1,2].forEach(dh=>{const k=x.k+dh;if(freeAt(st.sel.i,k).some(c=>c.n===co.n)){const r=price(s,co,x.d,k,st.du);r&&out.push(`${s.n}, cancha ${co.n} a las ${hl(k)} · S/ ${money(r.tot)}`)}});
  (st.other||[]).forEach(o=>out.push(o));return out}
 async function loadOther(){const x=cur();if(!x)return;st.other=['…'];side();
- const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};s.c.filter(c=>mm[c.n]==='f'&&(!x.co||c.s===x.co.s)).forEach(c=>{const r=price(s,c,x.d,x.k,st.du);r&&res.push(`${s.n}, cancha ${c.n} (${c.s}) a las ${hl(x.k)} · S/ ${money(r.tot)}`)})}catch(e){}}));
+ const res=[];await Promise.all(S.filter(s=>s.n!==x.s.n).map(async s=>{try{const m=await day(x.d,s);const mm=m[x.k]||{};s.c.filter(c=>mm[c.n]==='f').forEach(c=>{const r=price(s,c,x.d,x.k,st.du);r&&res.push(`${s.n}, cancha ${c.n} (${c.s}) a las ${hl(x.k)} · S/ ${money(r.tot)}`)})}catch(e){}}));
  st.other=res.length?res:[];side()}
 function side(){
  const x=cur();let h='';
@@ -190,7 +190,7 @@ function side(){
  h+=`<div class="lbl">MENSAJE</div><div class="chips">${MSG.map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="${k===st.m}">${l}</button>`).join('')}</div>`;
  if(st.m==='nohay'&&x){const o=altOptions();
   h+=`<div class="lbl">OFRECER</div><div class="chips">${o.filter(a=>a!=='…').map(a=>`<button class="chip" data-a="${esc(a)}" aria-pressed="${st.alt.includes(a)}" style="text-align:left">${esc(a)}</button>`).join('')||'<span class="sub">Nada libre cerca en esta sede.</span>'}</div>
-  <p style="margin:8px 0 0">${st.other&&st.other[0]==='…'?'<span class="sub">Buscando en otras sedes…</span>':st.other?'':'<button class="link" data-k="o">Buscar en otras sedes a la misma hora</button>'}</p>`}
+  <p style="margin:8px 0 0">${st.other&&st.other[0]==='…'?'<span class="sub">Buscando en otras sedes…</span>':st.other?(st.other.length?'':'<span class="sub">No hay canchas libres en otras sedes a esa hora.</span>'):'<button class="link" data-k="o">Buscar en otras sedes a la misma hora</button>'}</p>`}
  h+=`<textarea id="l10txt" style="margin-top:12px" aria-label="Mensaje">${esc(msg())}</textarea><button class="copy" data-k="c">Copiar mensaje</button>`;
  $('#l10s').innerHTML=h;
 }
